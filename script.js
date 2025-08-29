@@ -1,7 +1,6 @@
 // Heart Icons
 const heartCounter = document.getElementById('heart-count');
 const heartIcons = document.getElementsByClassName('heart-icon');
-
 let count = 0;
 
 for (let i = 0; i < heartIcons.length; i++) {
@@ -11,7 +10,7 @@ for (let i = 0; i < heartIcons.length; i++) {
     });
 }
 
-// Coins
+// decrease coins , added call history , added alert with service name and service number
 const coinCountEl = document.getElementById('coin-count');
 const callHistoryEl = document.querySelector('.call-history');
 const callButtons = document.getElementsByClassName('btn-call');
@@ -43,8 +42,7 @@ for (let i = 0; i < callButtons.length; i++) {
                     <h2 class="">${serviceNumber}</h2>
                 </div>
                 <div class="text-xs pr-1">${date}</div>
-            </div>
-                    
+            </div>          
         `;
         callHistoryEl.appendChild(entry);
     };
@@ -57,11 +55,8 @@ clearBtn.onclick = function () {
     }
 };
 
-
-
-
+// Challenges Part
 const copyButtons = document.getElementsByClassName("copy-icon");
-
 const copyCountEl = document.getElementById("copy-count");
 let total = 0; 
 
@@ -71,12 +66,8 @@ for (let i = 0; i < copyButtons.length; i++) {
         copyCountEl.innerText = total;
     
         const card = this.closest(".nums");
-        // const hotlineNumber = card.querySelectorAll(".number").innerText;
         const hotlineNumber = card.querySelector(".number").innerText;
-
-    
         navigator.clipboard.writeText(hotlineNumber).then(() => {
-      
             alert("Copied: " + hotlineNumber);
         });
     });
